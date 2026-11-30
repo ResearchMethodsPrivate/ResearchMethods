@@ -37,7 +37,7 @@ export const designSlide: SlideDef = {
         <li data-in><b>15 random splits per result</b>the same splits as the authors, compared pair by pair.</li>
         <li data-in><b>Two models, with and without CRDA</b>a neural network and XGBoost.</li>
         <li data-in><b>All sizes of two datasets, smallest of seven</b>to cover all nine on laptop time.</li>
-        <li data-in><b>Four laptops</b>two Windows, two Mac. Each dataset stays on one.</li>
+        <li data-in><b>Four laptops</b>two Windows, two Mac. Each dataset’s new runs stay on one.</li>
       </ul>
     </div>`,
   build: enter,
