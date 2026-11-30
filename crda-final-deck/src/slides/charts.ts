@@ -43,7 +43,8 @@ export function forest(model: Model): string {
   const all = fresh.map((c) => c.over);
   const lo = Math.floor(Math.min(...all, -10) / 10) * 10;
   const hi = Math.ceil(Math.max(...all, 10) / 10) * 10;
-  const W = 820, L = 340, R = 100, step = 46, T = 44;
+  // Rows share a fixed height, so the chart still fits when all results are in.
+  const W = 820, L = 340, R = 100, T = 44, step = Math.min(46, Math.floor(495 / rows.length));
   const H = T + rows.length * step + 30;
   const x = (v: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
   const colour = model === 'mlp' ? 'var(--cyan)' : 'var(--violet)';

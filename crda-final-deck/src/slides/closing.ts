@@ -54,10 +54,10 @@ export const rolesSlide: SlideDef = {
     <div class="cards four">
       <div class="panel" data-in><h3>Anik</h3><p>Repeated Energy Efficiency on a Mac, including the 10-model test.</p><p>Ran House Price, Wind and Wine Quality.</p></div>
       <div class="panel" data-in><h3>Alvi</h3><p>Ran Energy Efficiency at all five sizes.</p><p>Run scripts, group repository and slides.</p></div>
-      <div class="panel" data-in><h3>Samim</h3><p>Ran Concrete Strength and the safety-check test.</p><p>Statistics checks.</p></div>
+      <div class="panel" data-in><h3>Samim</h3><p>Ran Concrete Strength at all five sizes, and the safety-check test.</p><p>Statistics checks.</p></div>
       <div class="panel" data-in><h3>Atul</h3><p>Comparison table and problem log from reading the code.</p><p>Ran Synthetic, Satellite, CPU and Parkinson’s.</p></div>
     </div>
-    <p class="takeaway" data-in>We worked through a shared repository: each person pushed a branch, and results were checked against the raw files before merging.</p>`,
+    <p class="takeaway" data-in>We worked through a shared repository: each person pushed their own runs, and every result was checked against the raw files.</p>`,
   build: enter,
 };
 

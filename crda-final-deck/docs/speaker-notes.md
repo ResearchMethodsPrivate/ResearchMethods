@@ -2,9 +2,9 @@
 
 Say these in your own words. Brackets are not spoken.
 
-Modelled length: **12:21** (the brief is 12–15 minutes; time a real run with a stopwatch).
+Modelled length: **12:22** (the brief is 12–15 minutes; time a real run with a stopwatch).
 
-Words per person: Anik 453 · Alvi 405 · Samim 410 · Atul 343
+Words per person: Anik 453 · Alvi 407 · Samim 410 · Atul 343
 
 ## 1. Opening — Anik (about 20s)
 
@@ -68,31 +68,31 @@ We used the authors’ code without changing it, their settings, and the same fi
 
 A split decides which rows train the model and which rows test it. One split can be lucky, so fifteen give a fairer picture. The two models are quite different: a small neural network, and XGBoost, which combines many decision trees.
 
-We shared the work across four laptops, two Windows and two Mac, and kept each dataset on one laptop. That is a limit we return to.
+We shared the work across four laptops, two Windows and two Mac, and kept each dataset’s new runs on one laptop. That is a limit we return to.
 
 ## 7. Results — Alvi (about 80s)
 
-[Not all results are in yet: 22 of 30. Re-check these numbers before rehearsing.]
+[All 30 new results are in.]
 
 Each point here is one result. Across is the paper’s change in error, up is ours. A point on the dashed line matches exactly. The green band is five points either side.
 
-21 of 22 results fall within the band. So on the whole, the paper’s numbers reproduce.
+29 of 30 results fall within the band. So on the whole, the paper’s numbers reproduce.
 
 The size of the gain varies a lot between datasets. Towards the bottom left, CRDA cuts the error by around forty percent. Near the top right, for example on Wine Quality, it barely changes anything, in the paper and in our runs.
 
-And in 19 of 22, CRDA clearly beats one plain model. We ran many tests, so some could pass by luck. After correcting for that, 15 still pass. Samim will show where the picture is less simple.
+And in 27 of 30, CRDA clearly beats one plain model. We ran many tests, so some could pass by luck. After correcting for that, 22 still pass. Samim will show where the picture is less simple.
 
 ## 8. Where it differs — Samim (about 70s)
 
 Thanks. How close we got depends on the computer.
 
-On the Macs, 11 of 14 results give exactly the authors’ numbers, on every split. On Windows, 0 of 8 do.
+On the Macs, 11 of 14 results give exactly the authors’ numbers, on every split. On Windows, 0 of 16 do.
 
 So an exact match on a Mac mostly shows that the code repeats on similar hardware. It is weaker proof than an independent match.
 
 The Windows results are the more independent check, and they are mostly close. The clearest miss is on the smallest Energy Efficiency size with XGBoost, where our gain is about three percent and the paper reports thirteen.
 
-On Windows, even plain XGBoost, without CRDA, differs from the authors: it is exact in 0 of 4 results. We do not know why.
+On Windows, even plain XGBoost, without CRDA, differs from the authors: it is exact in 0 of 8 results. We do not know why.
 
 ## 9. Our extension — Samim (about 85s)
 
@@ -100,11 +100,11 @@ Next, our own test. In the code, the CRDA score is the average of ten models, bu
 
 Think of guessing the number of sweets in a jar. The average of ten people is usually closer than one person. So part of any ten-model score can come simply from averaging, with no new data at all.
 
-Averaging alone clearly helps in 17 of 22 results.
+Averaging alone clearly helps in 24 of 30 results.
 
 In these charts, a mark to the left means CRDA is better than the ten plain models. A filled mark means the difference is clear.
 
-For the neural network, CRDA still clearly wins in 7 of 11. For XGBoost, it clearly wins in 0 of 11.
+For the neural network, CRDA still clearly wins in 11 of 15. For XGBoost, it clearly wins in 0 of 15.
 
 So for XGBoost, we found no clear gain that belongs to CRDA itself.
 
@@ -134,7 +134,7 @@ Finally, honest reporting. We wrote our hypotheses first and show every result. 
 
 ## 12. Conclusion — Atul (about 70s)
 
-To conclude: the numbers mostly reproduce, with 21 of 22 within five points. But not all of the gain belongs to CRDA. In a fair test it clearly wins in 7 of 11 neural network results and 0 of 11 XGBoost results.
+To conclude: the numbers mostly reproduce, with 29 of 30 within five points. But not all of the gain belongs to CRDA. In a fair test it clearly wins in 11 of 15 neural network results and 0 of 15 XGBoost results.
 
 Our advice to a reader is simple. If you can train ten models, compare CRDA with ten plain models first. It may be CRDA that you need for a neural network, but for XGBoost we would not assume it.
 
