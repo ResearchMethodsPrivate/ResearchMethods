@@ -2,6 +2,8 @@
 
 Each folder is one machine. Files are copied unedited from the authors' code (`results.csv`, `interim_results/`, `params/`, `config.json`) plus the run logs.
 
+**All results in one place:** [`analysis/summary.md`](analysis/summary.md), rebuilt with `scripts/analyse.py`. How to rerun anything: [the main README](../README.md). The notes below describe the earlier (Week 9) runs; Week 12 runs are the other `*_n<rows>_*` folders.
+
 ## alvi-windows-ryzen7 / EnergyEfficiency_n765_15seeds
 
 - **Run:** 13 Nov 2026, 10:57–11:25, Alvi's laptop (Windows 11, AMD Ryzen 7 5800H), CPU only.
