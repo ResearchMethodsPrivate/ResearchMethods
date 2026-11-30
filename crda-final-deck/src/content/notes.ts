@@ -79,7 +79,7 @@ export const notes = {
       'We ran all five sizes of two datasets, and the smallest size of the other seven. That covers every dataset while fitting on our laptops.',
       'We used the authors’ code without changing it, their settings, and the same fifteen random splits, so we can compare split by split.',
       'A split decides which rows train the model and which rows test it. One split can be lucky, so fifteen give a fairer picture. The two models are quite different: a small neural network, and XGBoost, which combines many decision trees.',
-      'We shared the work across four laptops, two Windows and two Mac, and kept each dataset on one laptop. That is a limit we return to.',
+      'We shared the work across four laptops, two Windows and two Mac, and kept each dataset’s new runs on one laptop. That is a limit we return to.',
     ],
   },
   replication: {
