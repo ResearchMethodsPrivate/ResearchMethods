@@ -134,7 +134,7 @@ export const notes = {
     lines: [
       'Thanks, {C}. We recruited no people, so we needed no consent forms. But one dataset comes from people with Parkinson’s disease, so we use the public file and do not copy it into our repository.',
       'The authors’ code has an open licence. Computing costs energy: the authors report about eight kilowatt hours on their server. Our main runs took the laptop hours shown here; we did not measure energy.',
-      'The datasets come from public collections, and we are checking the licence of each one. We point readers to the authors’ copy instead of passing the data on ourselves.',
+      'The datasets come from public collections. We checked each licence: five are CC BY 4.0, one allows free distribution, and three state no clear licence. We point readers to the authors’ copy instead of passing the data on ourselves.',
       'Finally, honest reporting. We wrote our hypotheses first and show every result. CRDA can also make error worse, which matters if it is used for important decisions.',
     ],
   },

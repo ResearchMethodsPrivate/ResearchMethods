@@ -130,7 +130,7 @@ To export the PDF, install a browser once with `npx playwright-core install chro
 ## Data and licences
 
 - The nine datasets are **not** stored here. The authors' repository ships prepared copies in `data/`; their original sources are in the slides' reference list.
-- The licence of each dataset is **still to be checked**.
+- We checked the licence of each dataset on 4 December 2026: five are CC BY 4.0 (UCI), Wind may be freely distributed (StatLib), and CPU, Synthetic and House Price state no clear licence. Sources and caveats are in [`results/dataset_licences.md`](results/dataset_licences.md).
 - The authors' code is MIT licensed. `requirements.txt` and `crda-final-deck/data/paper.json` are taken from their repository and say so.
 
 ## AI assistance

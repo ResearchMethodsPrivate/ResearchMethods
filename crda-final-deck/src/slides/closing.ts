@@ -15,7 +15,7 @@ export const ethicsSlide: SlideDef = {
     ${head('10 — Ethics and responsible innovation', 'What could go wrong, and what we did')}
     <div class="cards two weak">
       <div class="panel" data-in><h3>People and privacy</h3><p>We recruited no one, so no consent forms. One dataset comes from people with Parkinson’s disease: we use the public file and do not republish it.</p></div>
-      <div class="panel" data-in><h3>Licences</h3><p>The authors’ code is MIT licensed. Our repository holds results, not their data.</p>${toConfirm.dataLicences ? `<p><span class="placeholder">${toConfirm.dataLicences}</span></p>` : ''}</div>
+      <div class="panel" data-in><h3>Licences</h3><p>The authors’ code is MIT licensed. Our repository holds results, not their data.</p><p>Data: CC BY 4.0 for Energy, Concrete, Parkinson’s, Wine and Satellite (UCI); Wind may be freely distributed (StatLib); CPU, Synthetic and House Price state no clear licence.</p>${toConfirm.dataLicences ? `<p><span class="placeholder">${toConfirm.dataLicences}</span></p>` : ''}</div>
       <div class="panel" data-in><h3>Energy</h3><p>Paper: 13.6 hours on a large server, about 8 kWh and 0.28 kg CO₂ (their figures). Our main runs: about <b>${data.runHours} laptop hours</b>; energy not measured.</p></div>
       <div class="panel" data-in><h3>Honest reporting and risk</h3><p>Hypotheses first, every result shown, misses included. CRDA can also make error worse (${worse} of our ${fresh.length} new results), which matters in high-stakes use.</p></div>
     </div>`;

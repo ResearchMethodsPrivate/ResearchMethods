@@ -29,7 +29,8 @@ If the last unit test fails, the new results contradict a sentence on a slide: r
 ## Before submitting (`npm run validate:ready` lists what is open)
 
 1. Samim's 8 results in, then `npm run collect`.
-2. Dataset licences checked, then clear `toConfirm.dataLicences`.
-3. Everyone checks their line on "Who did what".
-4. Everyone rewrites their slides and notes **in their own words**; then set `DRAFT = false`.
-5. Rehearse with a stopwatch: 12 to 15 minutes.
+2. Everyone checks their line on "Who did what".
+3. Everyone rewrites their slides and notes **in their own words**; then set `DRAFT = false`.
+4. Rehearse with a stopwatch: 12 to 15 minutes.
+
+(Dataset licences were checked on 4 December 2026: see [`../results/dataset_licences.md`](../results/dataset_licences.md).)

@@ -14,7 +14,7 @@ const list: Reference[] = [
   { key: 'parkinsons', text: 'Max A. Little. 2009. Parkinsons Telemonitoring [dataset]. UCI Machine Learning Repository.' },
   { key: 'crda', text: 'Hossein Mohebbi, Oliver Schulte, Ke Li, and Pascal Poupart. 2026. Counterfactual residual data augmentation for regression. In <em>Proc. ICML ’26</em>, PMLR 306.' },
   { key: 'code', text: 'Hossein Mohebbi et al. 2026. CRDA: official code repository, commit 811e82e. https://github.com/mhmohebbi/CRDA' },
-  { key: 'house', text: 'Anna Montoya and DataCanary. 2016. House Prices: Advanced Regression Techniques [dataset]. Kaggle.' },
+  { key: 'house', text: 'Anna Montoya and DataCanary. 2016. House Prices: Advanced Regression Techniques [dataset]. Kaggle. This is the source the CRDA paper names for its House Price file. The file itself (1000 rows, 7 features, houses built up to 2022) does not look like that competition’s data; its columns match Prokshitha’s “House Price Regression Dataset” on Kaggle.' },
   { key: 'pmlb', text: 'Randal S. Olson, William La Cava, Patryk Orzechowski, Ryan J. Urbanowicz, and Jason H. Moore. 2017. PMLB datasets 227 cpu small, 294 satellite image and 623 fri. Penn Machine Learning Benchmarks.' },
   { key: 'ada', text: 'Noam Schneider, Shirin Goshtasbpour, and Fernando Perez-Cruz. 2023. Anchor data augmentation. <em>Advances in Neural Information Processing Systems</em> 36, 74890–74902.' },
   { key: 'energy', text: 'Athanasios Tsanas and Angeliki Xifara. 2012. Energy Efficiency [dataset]. UCI Machine Learning Repository.' },

@@ -2,9 +2,9 @@
 
 Say these in your own words. Brackets are not spoken.
 
-Modelled length: **12:22** (the brief is 12–15 minutes; time a real run with a stopwatch).
+Modelled length: **12:27** (the brief is 12–15 minutes; time a real run with a stopwatch).
 
-Words per person: Anik 453 · Alvi 407 · Samim 410 · Atul 343
+Words per person: Anik 453 · Alvi 407 · Samim 410 · Atul 353
 
 ## 1. Opening — Anik (about 20s)
 
@@ -128,7 +128,7 @@ Thanks, Samim. We recruited no people, so we needed no consent forms. But one da
 
 The authors’ code has an open licence. Computing costs energy: the authors report about eight kilowatt hours on their server. Our main runs took the laptop hours shown here; we did not measure energy.
 
-The datasets come from public collections, and we are checking the licence of each one. We point readers to the authors’ copy instead of passing the data on ourselves.
+The datasets come from public collections. We checked each licence: five are CC BY 4.0, one allows free distribution, and three state no clear licence. We point readers to the authors’ copy instead of passing the data on ourselves.
 
 Finally, honest reporting. We wrote our hypotheses first and show every result. CRDA can also make error worse, which matters if it is used for important decisions.
 

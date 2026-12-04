@@ -32,8 +32,8 @@ export const researchQuestion =
 
 /** To confirm with the team before submission; listed by `npm run validate:ready`. */
 export const toConfirm = {
-  /** Anik: replace with the checked licence of each data source, then set to ''. */
-  dataLicences: 'Licences of the nine datasets: to check',
+  /** Cleared on 4 December 2026: the licences were checked (results/dataset_licences.md). The summary is on the ethics slide. */
+  dataLicences: '',
   /** Everyone: set true after reading your own line on the “who did what” slide. */
   rolesAgreed: false,
 };
