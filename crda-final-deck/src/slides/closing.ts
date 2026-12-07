@@ -14,10 +14,10 @@ export const ethicsSlide: SlideDef = {
     return `
     ${head('10 — Ethics and responsible innovation', 'What could go wrong, and what we did')}
     <div class="cards two weak">
-      <div class="panel" data-in><h3>People and privacy</h3><p>We recruited no one, so no consent forms. One dataset comes from people with Parkinson’s disease: we use the public file and do not republish it.</p></div>
-      <div class="panel" data-in><h3>Licences</h3><p>The authors’ code is MIT licensed. Our repository holds results, not their data.</p><p>Data: CC BY 4.0 for Energy, Concrete, Parkinson’s, Wine and Satellite (UCI); Wind may be freely distributed (StatLib); CPU, Synthetic and House Price state no clear licence.</p>${toConfirm.dataLicences ? `<p><span class="placeholder">${toConfirm.dataLicences}</span></p>` : ''}</div>
-      <div class="panel" data-in><h3>Energy</h3><p>Paper: 13.6 hours on a large server, about 8 kWh and 0.28 kg CO₂ (their figures). Our main runs: about <b>${data.runHours} laptop hours</b>; energy not measured.</p></div>
-      <div class="panel" data-in><h3>Honest reporting and risk</h3><p>Hypotheses first, every result shown, misses included. CRDA can also make error worse (${worse} of our ${fresh.length} new results), which matters in high-stakes use.</p></div>
+      <div class="panel" data-in><h3>People and privacy</h3><p>We recruited no one, so no consent forms. One dataset is from people with Parkinson’s disease. We use the public file and do not republish it.</p></div>
+      <div class="panel" data-in><h3>Licences</h3><p>The authors’ code is open (MIT licence). We share our results, not their data.</p><p>Data: five datasets are CC BY 4.0 (Energy, Concrete, Parkinson’s, Wine, Satellite). Wind may be shared freely. CPU, Synthetic and House Price have no clear licence.</p>${toConfirm.dataLicences ? `<p><span class="placeholder">${toConfirm.dataLicences}</span></p>` : ''}</div>
+      <div class="panel" data-in><h3>Energy</h3><p>The paper reports 13.6 hours, about 8 kWh and 0.28 kg CO₂. Our main runs took about <b>${data.runHours} laptop hours</b>; we did not measure energy.</p></div>
+      <div class="panel" data-in><h3>Honest reporting and risk</h3><p>Hypotheses first, every result shown, misses included. CRDA can make errors worse (${worse} of our ${fresh.length} new results), which matters for important decisions.</p></div>
     </div>`;
   },
   build: enter,
@@ -33,13 +33,14 @@ export const verdictSlide: SlideDef = {
     ${head('11 — Conclusion', 'It reproduces, but not all of the gain is CRDA’s')}
     <ul class="verdict">
       <li data-in><b>${h2.yes} of ${h2.of}</b><p>of our results are within 5 points of the paper.</p></li>
-      <li data-in><b>${n.yes} of ${n.of}</b><p>neural network results: CRDA still clearly beats 10 averaged plain models.</p></li>
+      <li data-in><b>${n.yes} of ${n.of}</b><p>neural network results where CRDA still clearly beats the 10-model average.</p></li>
       <li data-in><b>${x.yes} of ${x.of}</b><p>XGBoost results where it does the same.</p></li>
     </ul>
     <div class="cards two">
-      <div class="panel" data-in><h3>Limits</h3><p>34 of 90 results; only the smallest size for seven datasets. Dataset and laptop are mixed together. Exact Mac repeats are not independent proof.</p></div>
-      <div class="panel" data-in><h3>Next</h3><p>Pass the tuned weight to the scoring models. Compare with one retrained model. Run all 90 results on one system. Explain the Windows difference.</p></div>
+      <div class="panel" data-in><h3>Limits</h3><p>We ran 34 of the paper’s 90 results. Each dataset ran on one laptop, so dataset and laptop are mixed up. Exact Mac matches are not independent proof.</p></div>
+      <div class="panel" data-in><h3>Next</h3><p>Use the tuned weight in the scoring models. Compare with one retrained model. Run all 90 results on one computer. Find out why Windows differs.</p></div>
     </div>
+    <p class="takeaway" data-in>For readers: compare a new method with a fair baseline, here 10 plain models, before trusting a gain. These authors shared their code and results, which made this check possible.</p>
     ${pendingBadge()}`;
   },
   build: enter,
@@ -57,7 +58,7 @@ export const rolesSlide: SlideDef = {
       <div class="panel" data-in><h3>Samim</h3><p>Ran Concrete Strength at all five sizes, and the safety-check test.</p><p>Statistics checks.</p></div>
       <div class="panel" data-in><h3>Atul</h3><p>Comparison table and problem log from reading the code.</p><p>Ran Synthetic, Satellite, CPU and Parkinson’s.</p></div>
     </div>
-    <p class="takeaway" data-in>We worked through a shared repository: each person pushed their own runs, and every result was checked against the raw files.</p>`,
+    <p class="takeaway" data-in>We shared one repository. Each person added their own runs, and every result was checked against the raw files.</p>`,
   build: enter,
 };
 
