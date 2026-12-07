@@ -1,4 +1,4 @@
-# Final presentation (draft)
+# Final presentation
 
 Week 12, 11 December 2026. 14 slides: title, 12 content slides, references.
 
@@ -14,23 +14,25 @@ npm run build && npm run pdf && npm run notes
 npm run test:browser   # nothing runs off a slide
 ```
 
+`npm run pdf` and `npm run test:browser` need a Chromium browser. Run `npx playwright install chromium`, or point `CHROME_PATH` at an installed Chrome (on a Mac: `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`). On our Mac the test "14 slides, offline, no console errors" fails with a 404 console error. It failed the same way before our last changes and we have not found the cause.
+
 If the last unit test fails, the new results contradict a sentence on a slide: reword it.
 
 ## Where things are
 
 | What | File |
 |---|---|
-| Speakers, draft mark, items to confirm | `src/config/deck.config.ts` |
+| Speakers, draft mark (`DRAFT`, now `false`), items to confirm | `src/config/deck.config.ts` |
 | Slide text | `src/slides/` |
 | Speaker notes | `src/content/notes.ts` |
 | References (ACM style, numbered automatically) | `src/content/references.ts` |
 | Paper values (from the authors' saved results, MIT licence) | `data/paper.json` |
 
-## Before submitting (`npm run validate:ready` lists what is open)
+## Status (7 December 2026)
 
-1. Samim's 8 results in, then `npm run collect`.
-2. Everyone checks their line on "Who did what".
-3. Everyone rewrites their slides and notes **in their own words**; then set `DRAFT = false`.
-4. Rehearse with a stopwatch: 12 to 15 minutes.
+- All 30 new results are in and the deck numbers are re-read from them (`npm run collect`). `DRAFT` is `false`.
+- **Still open** (`npm run validate:ready` lists it): everyone checks their line on "Who did what", then set `rolesAgreed` to `true` in `src/config/deck.config.ts`.
+- The slides and notes are written to be read aloud, but each speaker should still put their own slides and notes in their own words.
+- Rehearse with a stopwatch: the notes are modelled at about 12:27 and the slot is 12 to 15 minutes.
 
 (Dataset licences were checked on 4 December 2026: see [`../results/dataset_licences.md`](../results/dataset_licences.md).)
