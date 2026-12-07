@@ -8,7 +8,7 @@ export const group = {
 };
 
 /** Set to false when the team has rewritten and approved the slides. Removes the DRAFT mark. */
-export const DRAFT = true;
+export const DRAFT = false;
 
 export const members: { id: MemberId; name: string }[] = [
   { id: 'A', name: 'Anik' },
@@ -28,7 +28,7 @@ export const speaking: Record<string, MemberId[]> = {
 export const team = { members, speaking };
 
 export const researchQuestion =
-  'Do the authors’ improvements hold up when we re-run their own code, and where do they not?';
+  'Do the authors’ results hold up when we re-run their code? Where do they not?';
 
 /** To confirm with the team before submission; listed by `npm run validate:ready`. */
 export const toConfirm = {
