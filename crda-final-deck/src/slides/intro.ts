@@ -26,9 +26,9 @@ export const questionSlide: SlideDef = {
     ${head('01 — The research question', 'Can we trust a promising result?')}
     <blockquote class="rq" data-in>${researchQuestion}</blockquote>
     <div class="cards three">
-      <div class="panel" data-in><h3>Little data</h3><p>Often only a few hundred examples.</p></div>
-      <div class="panel" data-in><h3>The promise</h3><p>CRDA adds extra examples. The paper says errors fall by <b>22.9%</b> or <b>6.4%</b> on average, depending on the model.</p></div>
-      <div class="panel" data-in><h3>We can check it</h3><p>The authors shared their code and results.</p></div>
+      <div class="panel" data-in><h3>Why it matters</h3><p>Many tasks have only a few hundred examples.</p></div>
+      <div class="panel" data-in><h3>Why this paper</h3><p>CRDA adds extra examples. The paper says errors fall by <b>22.9%</b> or <b>6.4%</b> on average, depending on the model.</p></div>
+      <div class="panel" data-in><h3>Why we can test it</h3><p>The authors shared their code and results.</p></div>
     </div>`,
   build: enter,
 };

@@ -20,7 +20,7 @@ export const hypothesesSlide: SlideDef = {
         <tr data-in><td><b>H3b</b></td><td>CRDA still beats that average</td><td>clearly better</td></tr>
       </tbody>
     </table>
-    <p class="takeaway" data-in>Written on 27 November, before the 30 new results. We left out 4 results we had already seen.</p>`,
+    <p class="takeaway" data-in>We use a paired Wilcoxon test on 15 splits (p &lt; 0.05), plus a stricter Holm check for many tests.<br>Written on 27 November, before the 30 new results. We left out 4 results we had already seen.</p>`,
   build: enter,
 };
 
@@ -36,7 +36,7 @@ export const designSlide: SlideDef = {
         <li data-in><b>Their code, unchanged</b>so any difference is not from our changes.</li>
         <li data-in><b>15 splits per result</b>the same as the authors, so we compare fairly.</li>
         <li data-in><b>Two models, with and without CRDA</b>a neural network and XGBoost.</li>
-        <li data-in><b>Not every size</b>all five for two datasets, the smallest for the other seven.</li>
+        <li data-in><b>Not every size</b>all five for two datasets, the smallest for the other seven, to fit our laptop time.</li>
         <li data-in><b>Four laptops</b>two Windows, two Mac. Each dataset ran on one laptop.</li>
       </ul>
     </div>`,

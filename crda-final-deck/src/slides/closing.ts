@@ -40,6 +40,7 @@ export const verdictSlide: SlideDef = {
       <div class="panel" data-in><h3>Limits</h3><p>We ran 34 of the paper’s 90 results. Each dataset ran on one laptop, so dataset and laptop are mixed up. Exact Mac matches are not independent proof.</p></div>
       <div class="panel" data-in><h3>Next</h3><p>Use the tuned weight in the scoring models. Compare with one retrained model. Run all 90 results on one computer. Find out why Windows differs.</p></div>
     </div>
+    <p class="takeaway" data-in>For readers: compare a new method with a fair baseline, here 10 plain models, before trusting a gain. These authors shared their code and results, which made this check possible.</p>
     ${pendingBadge()}`;
   },
   build: enter,
