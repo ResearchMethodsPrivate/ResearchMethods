@@ -90,7 +90,7 @@ Compare your per-seed file with the one in the matching `results/` folder here.
 
 - **Time:** about 2 to 23 minutes per model for each result on our laptops; about 6 hours for all our main runs.
 - **Plain neural network:** the same errors as the authors, to every digit, on all our laptops.
-- **Apple-silicon Macs:** CRDA errors are often identical to the authors' saved values.
+- **Apple-silicon Macs:** CRDA errors are often identical to the authors' saved values. One exception we know of: Energy Efficiency with the neural network, run for 765 rows alone, gave different CRDA errors; run inside the authors' full size list, it matched exactly (see [`results/anik-mac-m2/EnergyEfficiency_diag_all_sizes/README.md`](results/anik-mac-m2/EnergyEfficiency_diag_all_sizes/README.md)).
 - **Windows:** close but not identical, and plain XGBoost differs a little. We do not know why.
 
 ### Known problems
