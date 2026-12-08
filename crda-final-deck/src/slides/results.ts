@@ -1,5 +1,6 @@
-/** Slides 5–10: hypotheses, design, replication, platforms, extension, weaknesses. */
+/** Slides 4–10: hypotheses, design, replication, platforms, extension, weaknesses. */
 import { exactRuns, fresh, MODEL, NAMES, plainGap, signed, tally, tallyHolm } from '../content/derive';
+import { sizeList } from '../content/sizelist';
 import { cite } from '../content/references';
 import type { SlideDef } from '../lib/slide';
 import { coverage, forest, scatter, scatterKey } from './charts';
@@ -10,7 +11,7 @@ export const hypothesesSlide: SlideDef = {
   steps: 0,
   source: `“Clearly better” = p &lt; 0.05, paired Wilcoxon test ${cite('wilcoxon')}, Holm correction ${cite('holm')} · results/hypotheses.md`,
   html: () => `
-    ${head('04 — Hypotheses', 'What we expected, written down first')}
+    ${head('03 — Hypotheses', 'What we expected, written down first')}
     <table class="hyp">
       <thead><tr><th></th><th>We expect</th><th>Counts if</th></tr></thead>
       <tbody>
@@ -29,7 +30,7 @@ export const designSlide: SlideDef = {
   steps: 0,
   source: `Authors’ code ${cite('code')}, unchanged · tuning with Optuna ${cite('optuna')} · datasets ${cite('concrete', 'energy', 'house', 'parkinsons', 'pmlb', 'wind', 'wine')}`,
   html: () => `
-    ${head('05 — Study design', '34 of the paper’s 90 results')}
+    ${head('04 — Study design', '34 of the paper’s 90 results')}
     <div class="split design">
       <div>${coverage()}</div>
       <ul class="why">
@@ -50,7 +51,7 @@ export const replicationSlide: SlideDef = {
   html: () => {
     const h1 = tally('h1'), h2 = tally('h2');
     return `
-    ${head('06 — Results', 'Most of the paper’s gains reproduce')}
+    ${head('05 — Results', 'Most of the paper’s gains reproduce')}
     <div class="split fig">
       <figure class="plot chart" data-in>${scatter()}<figcaption class="key">${scatterKey()}</figcaption></figure>
       <div class="col">
@@ -60,6 +61,22 @@ export const replicationSlide: SlideDef = {
       </div>
     </div>`;
   },
+  build: enter,
+};
+
+export const sizeListSlide: SlideDef = {
+  id: 'sizelist',
+  steps: 0,
+  source: `anik-mac-m2/EnergyEfficiency_diag_all_sizes · mean change in error, 15 seeds · paper: authors’ saved result ${cite('crda', 'code')}`,
+  html: () => `
+    ${head('06 — A gap we traced', 'Run alone, or in the full size list?')}
+    <p class="setting" data-in>Energy Efficiency, neural network, 765 rows, on Anik’s Mac.</p>
+    <div class="cards three">
+      <div class="panel" data-in><p class="tag">Run alone</p><p class="big">${signed(sizeList.alone)}</p><p>765 rows only. Same plain error as the paper.</p></div>
+      <div class="panel hl" data-in><p class="tag tag-cyan">Full size list</p><p class="big">${signed(sizeList.inList)}</p><p>153 to 765 rows in one run. CRDA errors equal to the authors’ on all 15 seeds at every size.</p></div>
+      <div class="panel" data-in><p class="tag">Paper</p><p class="big">${signed(sizeList.paper)}</p><p>The authors’ saved result.</p></div>
+    </div>
+    <p class="takeaway" data-in><strong>Limits:</strong> one run, one Mac, neural network only. XGBoost and Windows not tested. We do not know the cause. Not one of the 30 new results.</p>`,
   build: enter,
 };
 

@@ -19,8 +19,9 @@ export const members: { id: MemberId; name: string }[] = [
 
 /** Suggested split: three content slides each. */
 export const speaking: Record<string, MemberId[]> = {
-  title: ['A'], question: ['A'], background: ['A'], method: ['A'],
+  title: ['A'], question: ['A'], background: ['A'],
   hypotheses: ['B'], design: ['B'], replication: ['B'],
+  sizelist: ['A'],
   platforms: ['C'], extension: ['C'], weaknesses: ['C'],
   ethics: ['D'], verdict: ['D'], roles: ['D'], references: ['D'],
 };
