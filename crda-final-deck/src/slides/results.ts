@@ -34,7 +34,7 @@ export const designSlide: SlideDef = {
     <div class="split design">
       <div>${coverage()}</div>
       <ul class="why">
-        <li data-in><b>Their code, unchanged</b>so any difference is not from our changes.</li>
+        <li data-in><b>Their code, unchanged</b>we chose which sizes to run, and slide 7 shows that can matter.</li>
         <li data-in><b>15 splits per result</b>the same as the authors, so we compare fairly.</li>
         <li data-in><b>Two models, with and without CRDA</b>a neural network and XGBoost.</li>
         <li data-in><b>Not every size</b>all five for two datasets, the smallest for the other seven, to fit our laptop time.</li>
