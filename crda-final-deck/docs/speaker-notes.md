@@ -2,9 +2,9 @@
 
 Say these in your own words. Brackets are not spoken.
 
-Modelled length: **12:27** (the brief is 12–15 minutes; time a real run with a stopwatch).
+Modelled length: **12:07** (the brief is 12–15 minutes; time a real run with a stopwatch).
 
-Words per person: Anik 453 · Alvi 407 · Samim 410 · Atul 353
+Words per person: Anik 415 · Alvi 405 · Samim 399 · Atul 358
 
 ## 1. Opening — Anik (about 20s)
 
@@ -12,41 +12,29 @@ Hello, we are the Fantastic Four: Anik, Alvi, Samim and Atul.
 
 We took a recent research paper, ran its code ourselves, and asked how much of it holds up.
 
-## 2. Research question — Anik (about 70s)
+## 2. Research question — Anik (about 40s)
 
-Many problems ask a computer to predict a number: the strength of concrete, the heat a building needs, the price of a house. Often there are only a few hundred examples to learn from.
+Often there are only a few hundred examples to learn from.
 
-The paper we chose promises help. Its method, CRDA, makes extra training examples. Across nine datasets, the authors report that the error falls by about twenty-three percent for a neural network, and six percent for a model called XGBoost.
+The paper’s method, CRDA, makes extra training examples. The authors report that the error falls by about twenty-three percent for a neural network, and six percent for XGBoost.
 
-That is a strong claim, and it can be tested, because the authors published their code, their settings and the result of every run.
+That is a strong claim, and we can test it, because the authors published their code and the result of every run. Checking matters, because other people build on published results.
 
-Checking matters. Other people build on published results. If a gain depends on how it was measured, someone might choose a method that does not actually help them.
+So our question is: do the authors’ results hold up when we re-run their code, and where do they not?
 
-So our question is: do the authors’ improvements hold up when we re-run their own code, and where do they not?
+## 3. Background and method — Anik (about 60s)
 
-## 3. Background — Anik (about 65s)
+Making extra training data is called data augmentation. There are three broad ideas.
 
-Making extra training data is called data augmentation. For images it is easy: you can flip or crop a photo. For a table of numbers it is harder, because a made-up row can easily be wrong.
+The first mixes real rows together. The second trains another model to invent new rows. The third is CRDA, which reuses the error the model already made.
 
-There are three broad ideas. The first mixes real rows together. The second trains another model to invent new rows. The third is CRDA, which reuses the error the model already made.
+In the paper’s own tests, the methods that invent rows often made things worse. CRDA was more reliable. That is why it is worth checking.
 
-Mixing is simple: take two similar houses and blend their numbers. Inventing is more ambitious: a second model learns what rows look like and writes new ones. That needs data too, which is the very thing we are short of.
+As a reminder, CRDA trains a model and keeps each row’s error, the true answer minus the guess. It changes a few inputs that seem unrelated to that error, adds the same error to the new guess, and keeps the new rows only if a test says they help.
 
-In the paper’s own comparison, the methods that invent rows often made things worse. CRDA was more reliable. That is why it is worth checking.
+It rests on one assumption: the error does not depend on the inputs we change.
 
-## 4. How CRDA works — Anik (about 70s)
-
-CRDA works in five steps. First, train a model on the real data. Second, for each row, keep the error: the true answer minus the model’s guess.
-
-Third, look for inputs that seem to have nothing to do with that error. Fourth, change those inputs a little, ask the model for a new guess, and add the same error back. That gives a new, labelled row.
-
-For example, imagine predicting the strength of concrete. The model guesses thirty, the truth is thirty-three, so the error is three. We change one safe ingredient slightly, the model now guesses thirty-one, and the new row gets the answer thirty-four.
-
-Fifth, a safety check tests whether the new rows really help, before the final training.
-
-The whole method rests on one assumption: the error does not depend on the inputs we changed. Alvi will explain how we tested it.
-
-## 5. Hypotheses — Alvi (about 70s)
+## 4. Hypotheses — Alvi (about 70s)
 
 Before running anything new, we wrote down what we expected.
 
@@ -58,7 +46,7 @@ A p-value under 0.05 means a difference this one-sided would be unusual if there
 
 We had already seen four results when we wrote this, so we leave those out. These hypotheses were set in advance for the thirty new results only.
 
-## 6. Study design — Alvi (about 75s)
+## 5. Study design — Alvi (about 75s)
 
 The paper’s main table has ninety results: nine datasets, five sizes, two models. This picture shows what we ran.
 
@@ -70,7 +58,7 @@ A split decides which rows train the model and which rows test it. One split can
 
 We shared the work across four laptops, two Windows and two Mac, and kept each dataset’s new runs on one laptop. That is a limit we return to.
 
-## 7. Results — Alvi (about 80s)
+## 6. Results — Alvi (about 80s)
 
 [All 30 new results are in.]
 
@@ -80,7 +68,23 @@ Each point here is one result. Across is the paper’s change in error, up is ou
 
 The size of the gain varies a lot between datasets. Towards the bottom left, CRDA cuts the error by around forty percent. Near the top right, for example on Wine Quality, it barely changes anything, in the paper and in our runs.
 
-And in 27 of 30, CRDA clearly beats one plain model. We ran many tests, so some could pass by luck. After correcting for that, 22 still pass. Samim will show where the picture is less simple.
+And in 27 of 30, CRDA clearly beats one plain model. We ran many tests, so some could pass by luck. After correcting for that, 22 still pass. Anik will show a gap we traced.
+
+## 7. A gap we traced — Anik (about 70s)
+
+One result bothered me, so I looked into it.
+
+This is Energy Efficiency, 765 rows, the neural network, on my Mac. When I ran that size on its own, CRDA changed the error by minus thirty-two point two percent. The paper’s saved result is minus twenty-eight point three.
+
+The authors run five sizes together, from 153 to 765 rows. So I ran their whole list in one go. Then I got minus twenty-eight point three, the same as the paper. CRDA’s errors were equal to theirs on all fifteen seeds, at every size.
+
+The plain error was the same both ways. Only the CRDA error changed.
+
+So the same Mac gives the paper’s numbers when I run the full list.
+
+This is one run, on one Mac, for the neural network only. We did not test XGBoost or the Windows laptops. We do not know why it happens. And it is not one of our thirty new results.
+
+Samim will show where the picture is less simple.
 
 ## 8. Where it differs — Samim (about 70s)
 
@@ -110,7 +114,7 @@ So for XGBoost, we found no clear gain that belongs to CRDA itself.
 
 ## 10. Weaknesses — Samim (about 80s)
 
-We found four weaknesses. First, the unequal comparison you just saw. The paper describes one retrained model, but the code averages ten.
+We found four weaknesses. First, the unequal comparison you just saw.
 
 Second, a setting that gives new rows less weight is carefully tuned, then not used by the models that produce the score. We have not tested the effect.
 
@@ -146,7 +150,7 @@ Next we would pass the tuned weight into the scoring models, compare with one re
 
 Each of us ran experiments on our own laptop and pushed the results to a shared repository, where they were checked against the raw files.
 
-Anik repeated our first results on a Mac and ran three datasets. I kept the comparison table and the problem log, and ran four datasets. Alvi ran Energy Efficiency and maintained the run scripts. Samim ran Concrete Strength and the safety check test.
+Anik repeated our first results on a Mac, ran three datasets, and checked the full size list. I kept the comparison table and the problem log, and ran four datasets. Alvi ran Energy Efficiency and maintained the run scripts. Samim ran Concrete Strength and the safety check test.
 
 This slide shows each person’s part. Our statements give the details, including how we used AI tools.
 

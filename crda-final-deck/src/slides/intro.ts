@@ -1,4 +1,4 @@
-/** Slides 1–4: title, question, background, how CRDA works. */
+/** Slides 1–3: title, question, background and method in one. */
 import { group, members, researchQuestion } from '../config/deck.config';
 import { cite } from '../content/references';
 import type { SlideDef } from '../lib/slide';
@@ -36,31 +36,22 @@ export const questionSlide: SlideDef = {
 export const backgroundSlide: SlideDef = {
   id: 'background',
   steps: 0,
-  source: `${cite('cmixup', 'ada')} mixing · ${cite('tabddpm', 'ctgan')} generative · ${cite('crda')}, Table 2 · base models ${cite('xgboost')}`,
+  source: `${cite('cmixup', 'ada')} mixing · ${cite('tabddpm', 'ctgan')} generative · ${cite('crda')}, Table 2, Algorithm 1 and Assumption 3.1 · safety check: Wilcoxon test ${cite('wilcoxon')}`,
   html: () => `
-    ${head('02 — Background', 'Three ways to make more examples')}
-    <div class="cards three tall">
+    ${head('02 — Background and method', 'Three ways to make more examples')}
+    <div class="cards three">
       <div class="panel" data-in><p class="tag">Mix examples</p><h3>C-Mixup, Anchor augmentation</h3><p>Mix real examples to make new ones.</p></div>
       <div class="panel" data-in><p class="tag">Learn to generate</p><h3>CTGAN, TVAE, TabDDPM</h3><p>Another model invents new examples.</p></div>
       <div class="panel hl" data-in><p class="tag tag-cyan">Reuse the error</p><h3>CRDA</h3><p>Keep the model’s mistakes, change a few inputs, work out a new answer.</p></div>
     </div>
-    <p class="takeaway" data-in>In the paper’s tests, inventing examples often made things worse. CRDA helped more reliably.</p>`,
-  build: enter,
-};
-
-export const methodSlide: SlideDef = {
-  id: 'method',
-  steps: 0,
-  source: `Algorithm 1 and Assumption 3.1 ${cite('crda')} · safety check: Wilcoxon test ${cite('wilcoxon')} over 10 folds`,
-  html: () => `
-    ${head('03 — The method', 'How CRDA works')}
-    <ol class="flow">
-      <li data-in><span>1</span><h3>Train</h3><p>Teach a model with the real data.</p></li>
-      <li data-in><span>2</span><h3>Keep the error</h3><p>True answer minus the model’s guess.</p></li>
-      <li data-in><span>3</span><h3>Pick safe inputs</h3><p>Inputs that seem unrelated to the error.</p></li>
-      <li data-in><span>4</span><h3>Change them a little</h3><p>New answer = new guess + error.</p></li>
-      <li data-in><span>5</span><h3>Check, retrain</h3><p>Keep the new rows only if a test says they help.</p></li>
+    <p class="tag steps-tag" data-in>CRDA in five steps</p>
+    <ol class="steps">
+      <li data-in><span>1</span>Train a model on the real data.</li>
+      <li data-in><span>2</span>Keep each error: true answer minus the model’s guess.</li>
+      <li data-in><span>3</span>Pick inputs that seem unrelated to the error.</li>
+      <li data-in><span>4</span>Change them a little. New answer = new guess + error.</li>
+      <li data-in><span>5</span>Keep the new rows only if a test says they help.</li>
     </ol>
-    <p class="takeaway" data-in><strong>Key assumption:</strong> the error does not depend on the inputs we change. If it does, the new rows are wrong.</p>`,
+    <p class="takeaway" data-in>In the paper’s tests, inventing examples often made things worse, so CRDA is worth checking. <strong>Key assumption:</strong> the error does not depend on the inputs we change.</p>`,
   build: enter,
 };
