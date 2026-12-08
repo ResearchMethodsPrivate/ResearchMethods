@@ -45,7 +45,7 @@ Fonts, KaTeX and every library are bundled, so the deck makes no network request
 
 The repo has a workflow, `.github/workflows/pages.yml`, that installs, validates, tests and builds the deck on GitHub, then publishes it.
 
-- **Site address:** https://researchmethodsprivate.github.io/ResearchMethods/ (the deck opens straight away; `#/6` style links open a specific slide).
+- **Site address:** https://researchmethodsprivate.github.io/ResearchMethods/week5/ (the deck opens straight away; `#/6` style links open a specific slide).
 - **One-time setup, by a repo owner:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. Do this before merging, or re-run the workflow afterwards.
 - **After that:** every merge to `main` that touches `crda-week5-deck/` redeploys. You can also run it by hand: **Actions → Deploy deck to GitHub Pages → Run workflow**.
 - **Pull requests** only build and test; they never publish.
