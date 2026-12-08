@@ -1,8 +1,9 @@
 # Builds the Week 5 deck (crda-week5-deck/), the Week 9 deck (crda-week9-deck/) and the final
 # presentation (crda-final-deck/) and publishes all three to GitHub Pages:
-#   <site>/         the Week 5 deck (unchanged URL)
+#   <site>/         the final presentation
+#   <site>/final/   the final presentation (kept so existing links still work)
+#   <site>/week5/   the Week 5 deck
 #   <site>/week9/   the Week 9 deck
-#   <site>/final/   the final presentation
 #   pull request -> install, validate, test and build only (nothing is published)
 #   push to main  -> the same, then deploy to Pages
 #   manual run    -> Actions tab > "Deploy deck to GitHub Pages" > Run workflow
@@ -80,10 +81,11 @@ jobs:
       - name: Assemble site
         if: github.event_name != 'pull_request'
         run: |
-          mkdir -p _site/week9 _site/final
-          cp -r crda-week5-deck/dist/. _site/
-          cp -r crda-week9-deck/dist/. _site/week9/
+          mkdir -p _site/week5 _site/week9 _site/final
+          cp -r crda-final-deck/dist/. _site/
           cp -r crda-final-deck/dist/. _site/final/
+          cp -r crda-week5-deck/dist/. _site/week5/
+          cp -r crda-week9-deck/dist/. _site/week9/
 
       - name: Upload site
         if: github.event_name != 'pull_request'
