@@ -1,7 +1,8 @@
-# Builds the Week 5 deck (crda-week5-deck/) and the Week 9 deck (crda-week9-deck/)
-# and publishes both to GitHub Pages:
+# Builds the Week 5 deck (crda-week5-deck/), the Week 9 deck (crda-week9-deck/) and the final
+# presentation (crda-final-deck/) and publishes all three to GitHub Pages:
 #   <site>/         the Week 5 deck (unchanged URL)
 #   <site>/week9/   the Week 9 deck
+#   <site>/final/   the final presentation
 #   pull request -> install, validate, test and build only (nothing is published)
 #   push to main  -> the same, then deploy to Pages
 #   manual run    -> Actions tab > "Deploy deck to GitHub Pages" > Run workflow
@@ -14,12 +15,14 @@ on:
     paths:
       - 'crda-week5-deck/**'
       - 'crda-week9-deck/**'
+      - 'crda-final-deck/**'
       - 'results/**'
       - '.github/workflows/pages.yml'
   pull_request:
     paths:
       - 'crda-week5-deck/**'
       - 'crda-week9-deck/**'
+      - 'crda-final-deck/**'
       - 'results/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -48,6 +51,7 @@ jobs:
           cache-dependency-path: |
             crda-week5-deck/package-lock.json
             crda-week9-deck/package-lock.json
+            crda-final-deck/package-lock.json
 
       - name: Week 5 deck
         working-directory: crda-week5-deck
@@ -65,12 +69,21 @@ jobs:
           npm test
           npm run build
 
+      - name: Final deck
+        working-directory: crda-final-deck
+        run: |
+          npm ci
+          npm run validate
+          npm test
+          npm run build
+
       - name: Assemble site
         if: github.event_name != 'pull_request'
         run: |
-          mkdir -p _site/week9
+          mkdir -p _site/week9 _site/final
           cp -r crda-week5-deck/dist/. _site/
           cp -r crda-week9-deck/dist/. _site/week9/
+          cp -r crda-final-deck/dist/. _site/final/
 
       - name: Upload site
         if: github.event_name != 'pull_request'
